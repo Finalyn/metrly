@@ -1,0 +1,68 @@
+@import '@fontsource-variable/inter';
+@import "tailwindcss";
+
+/*
+ * Les couleurs de Metrly : le vert de la marque, ses nuances, et l'encre des
+ * titres. Utilisées en classes Tailwind (bg-vert, text-encre, etc.).
+ */
+@theme {
+  --font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --color-vert: #0a9b58;
+  --color-vert-fonce: #08804a;
+  --color-vert-nuit: #06301f;
+  --color-vert-clair: #e8f6ee;
+  --color-vert-pale: #f3faf6;
+  --color-encre: #0c2a1e;
+  --color-gris-texte: #5f6b66;
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: #ffffff; color: #1d1d1f; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+/* L'entrée des appareils du héros. */
+@keyframes dp-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.dp-anim { animation: dp-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.dp-d2 { animation-delay: 0.14s; }
+
+/* Un bloc monte en fondu quand il entre à l'écran (Apparition, ui.tsx). */
+.apparition {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.apparition.est-visible { opacity: 1; transform: none; }
+
+/* Les fenêtres d'application arrivent couchées, puis se redressent au défilement. */
+@keyframes redresse {
+  from { transform: perspective(1800px) rotateX(30deg) scale(0.92); }
+  to { transform: perspective(1800px) rotateX(0deg) scale(1); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .redresse {
+      transform-origin: 50% 100%;
+      animation: redresse linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+
+/* La bande verte qui balaie un plan pendant que l'IA le lit. */
+@keyframes balayage {
+  from { transform: translateX(-100%); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  to { transform: translateX(560%); opacity: 0; }
+}
+.balayage { animation: balayage 2.4s cubic-bezier(0.45, 0, 0.25, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .apparition { transform: none; }
+  .dp-anim { animation: none; }
+  .balayage { animation: none; opacity: 0; }
+}
