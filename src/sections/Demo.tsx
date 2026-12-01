@@ -4,15 +4,26 @@ import { cn } from '@/lib/utils'
 import { Apparition, Conteneur, FOCUS, typo } from '@/ui'
 
 /**
- * La demande de démo, dans une grande carte verte. C'est une maquette : le
- * formulaire n'envoie rien, il montre seulement la confirmation.
+ * La demande de démo, dans une grande carte verte. Le site n'a pas de serveur :
+ * le formulaire ouvre la messagerie du visiteur avec la demande déjà rédigée.
  */
 
 const ATOUTS = ['Sur vos propres plans, en 30 minutes', 'L’add-on ArchiCAD en direct', 'Vos questions sur les phases SIA']
+const CONTACT = 'contact@finalyn.com'
 
 export function Demo() {
   const [envoye, setEnvoye] = useState(false)
-  const envoyer = (e: FormEvent) => { e.preventDefault(); setEnvoye(true) }
+  const envoyer = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const d = new FormData(e.currentTarget)
+    const val = (k: string) => String(d.get(k) ?? '').trim()
+    const lignes = ['Bonjour,', '', 'Je souhaite une démo de Metrly.', '', `Nom : ${val('nom')}`, `E-mail : ${val('email')}`]
+    if (val('bureau')) lignes.push(`Bureau : ${val('bureau')}`)
+    if (val('message')) lignes.push('', 'Mon projet :', val('message'))
+    const corps = lignes.join('\n')
+    window.location.href = `mailto:${CONTACT}?subject=${encodeURIComponent('Demande de démo Metrly')}&body=${encodeURIComponent(corps)}`
+    setEnvoye(true)
+  }
 
   return (
     <section id="demo" aria-labelledby="titre-demo" className="scroll-mt-24 bg-white py-20 sm:py-28">
@@ -40,8 +51,11 @@ export function Demo() {
               {envoye ? (
                 <div className="flex min-h-[320px] flex-col items-center justify-center text-center" role="status">
                   <span className="flex h-14 w-14 items-center justify-center rounded-full bg-vert-clair text-vert"><CheckCircle2 className="h-7 w-7" aria-hidden="true" /></span>
-                  <p className="mt-5 text-[22px] font-semibold tracking-[-0.02em] text-encre">Merci, c’est noté.</p>
-                  <p className="mt-2 max-w-[22rem] text-[15px] leading-[1.6] text-gris-texte">{typo('Nous revenons vers vous pour fixer la démo.')}</p>
+                  <p className="mt-5 text-[22px] font-semibold tracking-[-0.02em] text-encre">Plus qu’à envoyer.</p>
+                  <p className="mt-2 max-w-[22rem] text-[15px] leading-[1.6] text-gris-texte">
+                    {typo('Votre messagerie s’est ouverte avec la demande prête. Si rien ne s’est ouvert, écrivez-nous à ')}
+                    <a href={`mailto:${CONTACT}`} className="font-medium text-vert underline underline-offset-2">{CONTACT}</a>.
+                  </p>
                 </div>
               ) : (
                 <form onSubmit={envoyer} className="space-y-4">

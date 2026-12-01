@@ -107,14 +107,14 @@ export function Apparition({ children, className, delai = 0, as: Balise = 'div' 
 
 /** La marque de Metrly (la maison et son tableau) : elle signale ce que fait l'IA. */
 export function MarqueIA({ className, clair }: { className?: string; clair?: boolean }) {
-  return <img src={clair ? '/metrly-mark-clair.svg' : '/metrly-mark.svg'} alt="" aria-hidden="true" className={cn('shrink-0', className)} />
+  return <img src={clair ? 'metrly-mark-clair.svg' : 'metrly-mark.svg'} alt="" aria-hidden="true" className={cn('shrink-0', className)} />
 }
 
 /** Le logo complet : la marque et le nom. */
 export function Logo({ className, clair }: { className?: string; clair?: boolean }) {
   return (
     <span className={cn('inline-flex items-center gap-2', className)}>
-      <img src={clair ? '/metrly-mark-clair.svg' : '/metrly-mark.svg'} alt="" aria-hidden="true" width={31} height={32} className="h-8 w-auto" />
+      <img src={clair ? 'metrly-mark-clair.svg' : 'metrly-mark.svg'} alt="" aria-hidden="true" width={31} height={32} className="h-8 w-auto" />
       <span className={cn('text-[23px] font-semibold leading-none tracking-[-0.045em]', clair ? 'text-white' : 'text-[#111]')}>Metrly</span>
     </span>
   )

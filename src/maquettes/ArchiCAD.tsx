@@ -44,7 +44,7 @@ export function FenetreArchiCAD() {
           {/* La palette Metrly. */}
           <div className="absolute bottom-[2cqw] right-[1.6cqw] top-[1.6cqw] flex w-[33%] flex-col overflow-hidden rounded-[1cqw] bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_1.6cqw_3.2cqw_-1.2cqw_rgba(15,23,42,0.35)]">
             <div className="flex items-center gap-[0.6cqw] bg-vert-nuit px-[1.2cqw] py-[0.8cqw] text-white">
-              <img src="/metrly-mark-clair.svg" alt="" className="h-[1.6cqw] w-auto" />
+              <img src="metrly-mark-clair.svg" alt="" className="h-[1.6cqw] w-auto" />
               <span className="font-semibold tracking-[-0.02em]">Metrly</span>
               <span className="ml-auto inline-flex items-center gap-[0.4cqw] text-[0.85cqw] text-white/70">
                 <span className="h-[0.6cqw] w-[0.6cqw] rounded-full bg-[#5fd39a]" />À jour

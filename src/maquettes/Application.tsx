@@ -39,7 +39,7 @@ function BarreDuHaut() {
   return (
     <div className="flex h-[4.6cqw] shrink-0 items-center gap-[1.4cqw] border-b border-black/[0.06] bg-white px-[1.6cqw]">
       <span className="flex items-center gap-[0.6cqw] font-semibold tracking-[-0.03em] text-[#111]">
-        <img src="/metrly-mark.svg" alt="" className="h-[2cqw] w-auto" />Metrly
+        <img src="metrly-mark.svg" alt="" className="h-[2cqw] w-auto" />Metrly
       </span>
       <span className="text-[#9aa3a0]">/</span>
       <span className="font-medium">Résidence Les Tilleuls</span>
@@ -119,7 +119,7 @@ function Plan() {
           ))}
         </span>
         <span className="absolute bottom-[0.9cqw] right-[1.2cqw] inline-flex items-center gap-[0.4cqw] text-[0.85cqw] text-[#5f6b66]">
-          <img src="/metrly-mark.svg" alt="" className="h-[1.1cqw] w-auto" />9 pièces lues par l’IA
+          <img src="metrly-mark.svg" alt="" className="h-[1.1cqw] w-auto" />9 pièces lues par l’IA
         </span>
       </div>
     </div>

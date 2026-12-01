@@ -24,7 +24,7 @@ export function Fin() {
           <p>© {new Date().getFullYear()} Metrly. Tous droits réservés.</p>
           <span className="inline-flex items-center gap-2">
             Un produit
-            <img src="/logo-finalyn.svg" alt="Finalyn" width={73} height={20} className="h-[18px] w-auto" />
+            <img src="logo-finalyn.svg" alt="Finalyn" width={73} height={20} className="h-[18px] w-auto" />
           </span>
         </div>
       </Conteneur>
